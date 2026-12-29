@@ -1,0 +1,17 @@
+# Автозапуск бота на сервере Linux (systemd).
+# Положи папку в /opt/telegram-shtab-bot и выполни:
+#   sudo cp shtab-bot.service /etc/systemd/system/
+#   sudo systemctl enable --now shtab-bot
+[Unit]
+Description=Telegram-бот штаба «Последний лагерь»
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/telegram-shtab-bot
+ExecStart=/opt/telegram-shtab-bot/.venv/bin/python -m shtab_bot
+Restart=always
+RestartSec=5
+User=shtab
+
+[Install]
+WantedBy=multi-user.target

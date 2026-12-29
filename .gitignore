@@ -1,0 +1,5 @@
+.env
+data/shtab.db
+data/*.db-*
+__pycache__/
+.venv/
