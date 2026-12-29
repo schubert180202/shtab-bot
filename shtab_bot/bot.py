@@ -23,6 +23,7 @@ from aiogram.types import (BufferedInputFile, CallbackQuery, InlineKeyboardButto
 
 from . import core
 from .config import Config, load_config
+from .moderation import build_moderation_router
 from .passport import render_passport
 
 log = logging.getLogger("shtab_bot")
@@ -568,6 +569,8 @@ def build_router(store: core.Store, cfg: Config, now: Callable[[], datetime]) ->
 def make_dispatcher(store: core.Store, cfg: Config, now: Callable[[], datetime]) -> Dispatcher:
     dp = Dispatcher(storage=MemoryStorage())
     dp.include_router(build_router(store, cfg, now))
+    if cfg.moderation:
+        dp.include_router(build_moderation_router(cfg.admin_ids, cfg.moderate_chat_id))
     return dp
 
 
@@ -584,7 +587,7 @@ async def main() -> None:
     dp = make_dispatcher(store, cfg, lambda: datetime.now(tz))
     me = await bot.get_me()
     log.info("Бот @%s запущен", me.username)
-    await dp.start_polling(bot)
+    await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
 
 
 def run() -> None:

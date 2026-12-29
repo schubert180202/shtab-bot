@@ -6,12 +6,16 @@ MAP_URL     — адрес живой карты (https://...), появится
 CHANNEL_URL — ссылка на канал штаба, по умолчанию https://t.me/posledniy_lager
 DB_PATH     — файл базы, по умолчанию data/shtab.db
 BOT_TZ      — часовой пояс дней недели, по умолчанию Asia/Bishkek
+CHAT_ID     — id чата обсуждения для модерации (необязательно: без него бот
+              модерирует любую группу, где он админ)
+MODERATION  — off, чтобы выключить модерацию чата (по умолчанию включена)
 """
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -36,6 +40,8 @@ class Config:
     db_path: Path
     seed_path: Path
     tz: str
+    moderate_chat_id: Optional[int] = None
+    moderation: bool = True
 
 
 def load_config() -> Config:
@@ -57,4 +63,6 @@ def load_config() -> Config:
         db_path=Path(os.environ.get("DB_PATH", ROOT / "data" / "shtab.db")),
         seed_path=ROOT / "data" / "residents.json",
         tz=os.environ.get("BOT_TZ", "Asia/Bishkek"),
+        moderate_chat_id=int(chat) if (chat := os.environ.get("CHAT_ID", "").strip()).lstrip("-").isdigit() else None,
+        moderation=os.environ.get("MODERATION", "on").strip().lower() not in {"off", "0", "нет", "no"},
     )
