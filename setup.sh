@@ -55,7 +55,7 @@ if [ ! -f "$APP_DIR/.env" ]; then
   cat > "$APP_DIR/.env" <<EOF
 BOT_TOKEN=$BOT_TOKEN
 ADMIN_ID=$ADMIN_ID
-MAP_URL=
+MAP_URL=https://schubert180202.github.io/shtab-karta/
 CHANNEL_URL=https://t.me/posledniy_lager
 EOF
   unset BOT_TOKEN

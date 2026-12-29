@@ -51,7 +51,9 @@ curl -fsSL https://raw.githubusercontent.com/schubert180202/shtab-bot/main/setup
 
 ## Шаг 4. Проверить
 
-Открой t.me/shtab_lagerey_bot, нажми «Запустить» и попробуй «Найти себя» с ником Schubert.
+Открой t.me/shtab_lagerey_bot, нажми «Запустить» и проверь:
+- «Найти себя» с ником Schubert присылает паспорт;
+- кнопка «🗺 Открыть карту» в меню бота и кнопка «Карта» слева от поля ввода открывают карту лагерей (адрес карты бот уже знает: https://schubert180202.github.io/shtab-karta/).
 
 ## Если что-то нужно потом
 
